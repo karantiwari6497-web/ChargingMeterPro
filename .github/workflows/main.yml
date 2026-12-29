@@ -27,12 +27,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-          - name: Setup Android SDK
+
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v4
-        with:
-          packages: ''
+
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract Android Project
         run: unzip -o ChargingMeterPro-v3-source.zip -d source
