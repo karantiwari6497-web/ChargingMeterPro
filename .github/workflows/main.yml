@@ -4,11 +4,15 @@ name: Build Charging Meter Pro APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -24,12 +28,22 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Extract Android Project
+        run: unzip -o ChargingMeterPro-v3-source.zip -d source
+
       - name: Build APK
         run: gradle --no-daemon assembleDebug
+        working-directory: source/ChargingMeterPro
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ChargingMeterPro-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: source/ChargingMeterPro/app/build/outputs/apk/debug/app-debug.apk
           
